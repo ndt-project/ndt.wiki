@@ -30,7 +30,3 @@ To avoid extremely long waits during very busy times, NDT will reject newly arri
 ## About NDT
 
 NDT was written by Rich Carlson and volunteer contributors and is maintained by Internet2.  For more information, please see NDT's website at http://www.internet2.edu/performance/ndt/.
-
-## Last Updated
-
-$Id$

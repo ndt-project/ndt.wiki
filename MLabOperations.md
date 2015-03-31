@@ -305,7 +305,3 @@ The 6 fields broken down:
   * _**Command**_
 
 Note that each time entry can be a static value (_**01**_, minute 1 of a new hour/day/month), a repeating interval (_**/15**_, every 15 minutes), or open (use the star).
-
-## Last Updated
-
-$Id$
