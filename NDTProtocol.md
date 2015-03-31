@@ -45,11 +45,11 @@ Please look at the figures describing the two main NDTP-Tests protocols:
 
   * C2S throughput test
 
-[[NDTProtocol.images/1.%20C2S%20throughput%20test.png]]
+[[NDTProtocol.images/1. C2S throughput test.png]]
 
   * S2C throughput test
 
-[[NDTProtocol.images/2.%20S2C%20throughput%20test.png]]
+[[NDTProtocol.images/2. S2C throughput test.png]]
 
 ## Protocol Overview
 
@@ -77,7 +77,7 @@ An implementation SHOULD expunge unused state to prevent denial-of-service attac
 
 Each of the NDTP-Control messages always has the following format:
 
-[[NDTProtocol.images/3.%20Each%20of%20the%20NDTP-Control%20messages%20always%20has%20the%20following%20format.png]]
+[[NDTProtocol.images/3. Each of the NDTP-Control messages always has the following format.png]]
 
 ### Message types
 
@@ -116,7 +116,7 @@ All Clients MUST always request the TEST\_STATUS (16 (1L << 4)) test in order to
 
 In the same time the Server MUST send the specially crafted 13 octets long data that kicks off the old Clients. This message does not follow the NDTP-Control protocol message format and MUST be sent verbatim as a string of US-ASCII bytes:
 
-[[NDTProtocol.images/5.%2013%20octets%20long%20data%20that%20kicks%20off%20the%20old%20Clients%20%28%22123456%20654321%22%29.png]]
+[[NDTProtocol.images/5. 13 octets long data that kicks off the old Clients %28%22123456 654321%22%29.png]]
 
 All non-compatible Clients MUST drop the connection after receiving the above message. This message is different from all other message types, because it was designed to exploit the old Clients behavior, that tried to treat these string encoded numbers as the port numbers.
 
@@ -134,7 +134,7 @@ Next, the NDT Server MUST send a one or more SRV\_QUEUE messages to inform the C
 
 When the NDT Server decides that the Client can start its test session, it sends the SRV\_QUEUE message with value **'0'**:
 
-[[NDTProtocol.images/6.%20sends%20SRV_QUEUE%20message%20with%20value%20%270%27.png]]
+[[NDTProtocol.images/6. sends SRV_QUEUE message with value %270%27.png]]
 
 The SRV\_QUEUE messages are only sent to the queued Clients.
 
@@ -144,7 +144,7 @@ At the beginning of the test session the Server and the Client MUST verify their
 
 The Server MUST send a MSG\_LOGIN message containing its version identifier in the following form:
 
-[[NDTProtocol.images/7.%20MSG_LOGIN%20message%20containing%20its%20version%20identifier%20in%20the%20following%20form.png]]
+[[NDTProtocol.images/7. MSG_LOGIN message containing its version identifier in the following form.png]]
 
 where VERSION is the current NDT version encoded as ascii string, for example **"3.6.4"**.
 
@@ -156,7 +156,7 @@ The current version of the protocol is backwards compatible to version 3.3.12. C
 
 In the next step the NDT Server MUST send a MSG\_LOGIN message containing a list of tests' ids, encoded as ascii string, that will be performed. This list of tests's ids MUST NOT contain any tests that were not requested by the Client in the first MSG\_LOGIN message. The Server's MSG\_LOGIN message looks as following:
 
-[[NDTProtocol.images/8.%20encoded%20as%20ascii%20string,%20that%20will%20be%20performed.png]]
+[[NDTProtocol.images/8. encoded as ascii string, that will be performed.png]]
 
 This list is a string containing space separated numbers that describes the particular tests. The test suite containing all five tests (Middlebox test, Simple firewall test, C2S throughput test, S2C throughput test and META test) will be encoded in the following message:
 
@@ -170,7 +170,7 @@ The next step is to run the negotiated test suite. The tests MUST be performed i
 
 After the last accomplished NDTP-Tests test (the particular NDTP-Tests sub-protocols are described in the [NDTP-Tests](NDTProtocol#NDTP-Tests) section) the Server MUST send all gathered results to the Client. These results MUST be sent in a set of MSG\_RESULTS messages:
 
-[[NDTProtocol.images/9.%20These%20results%20MUST%20be%20sent%20in%20a%20set%20of%20MSG_RESULTS%20messages.png]]
+[[NDTProtocol.images/9. These results MUST be sent in a set of MSG_RESULTS messages.png]]
 
 All standard results MUST be encoded as a human-readable strings to allow the Client to display them directly on the screen without any modifications.
 
@@ -178,7 +178,7 @@ At the end the Server MUST close the whole test session by sending an empty MSG\
 
 The whole test session overview can be seen on the following sequence diagram. Both the Server and the Client MUST follow the described sequence:
 
-[[NDTProtocol.images/10.%20Both%20Server%20and%20Client%20MUST%20follow%20the%20described%20sequence.png]]
+[[NDTProtocol.images/10. Both Server and Client MUST follow the described sequence.png]]
 
 ## NDTP-Tests
 
@@ -210,7 +210,7 @@ All messages exchanged between the Client and the Server during the MID protocol
 
 As a first step the Server MUST bind a new port and send a TEST\_PREPARE message containing this port number to the Client using the NDTP-Control connection:
 
-[[NDTProtocol.images/18.%20TEST_PREPARE%20message%20containing%20this%20port%20number%20to%20the%20Client.png]]
+[[NDTProtocol.images/18. TEST_PREPARE message containing this port number to the Client.png]]
 
 The port number must be encoded as string.
 
@@ -242,7 +242,7 @@ The above variables can be obtained by using a [web100](http://www.web100.org/) 
 
 The whole TEST\_MSG message sent to the Client looks as following:
 
-[[NDTProtocol.images/12.%20TEST_MSG%20message%20to%20Client.png]]
+[[NDTProtocol.images/12. TEST_MSG message to Client.png]]
 
 where results are encoded using JSON map with following entries:
 
@@ -266,7 +266,7 @@ At the end the Server MUST close the MID test session by sending an empty TEST\_
 
 A Middlebox test session overview can be seen on the following sequence diagram:
 
-[[NDTProtocol.images/13.%20A%20Middlebox%20test%20session%20overview%20can%20be%20seen%20on%20the%20following%20sequence%20diagram.png]]
+[[NDTProtocol.images/13. A Middlebox test session overview can be seen on the following sequence diagram.png]]
 
 ### Simple firewall test
 
@@ -278,7 +278,7 @@ All messages exchanged between the Client and the Server during the SFW protocol
 
 As a first step the Server MUST bind the ephemeral port and send a TEST\_PREPARE message containing this port number and a test time (in seconds) to the Client using the NDTP-Control connection:
 
-[[NDTProtocol.images/15.%20TEST_PREPARE%20message%20containing%20this%20port%20number%20and%20test%20time%20%28in%20seconds%29%20to%20the%20Client.png]]
+[[NDTProtocol.images/15. TEST_PREPARE message containing this port number and test time %28in seconds%29 to the Client.png]]
 
 The port number and the test time are encoded using JSON format as follows:
 | **JSON map's key** | **Variable** |
@@ -296,11 +296,11 @@ The test MUST be performed in both directions in parallel:
 
 The both messages looks as following:
 
-[[NDTProtocol.images/14.%20of%20length%2020.%20The%20whole%20message%20looks%20as%20following.png]]
+[[NDTProtocol.images/14. of length 20. The whole message looks as following.png]]
 
 After performing the Simple firewall test in both directions, the Server MUST send to the Client its SFW results encoded as string in the TEST\_MSG message using the NDTP-Control connection:
 
-[[NDTProtocol.images/16.%20Client%20its%20SFW%20%28c2s%29%20results%20encoded%20as%20string%20in%20the%20TEST_MSG%20message.png]]
+[[NDTProtocol.images/16. Client its SFW %28c2s%29 results encoded as string in the TEST_MSG message.png]]
 
 The Simple firewall test defines the following result codes:
 
@@ -315,7 +315,7 @@ At the end the Server MUST close the SFW test session by sending an empty TEST\_
 
 A Simple firewall test session overview can be seen on the following sequence diagram:
 
-[[NDTProtocol.images/17.%20A%20Simple%20firewall%20test%20session%20overview%20can%20be%20seen%20on%20the%20following%20sequence%20diagram.png]]
+[[NDTProtocol.images/17. A Simple firewall test session overview can be seen on the following sequence diagram.png]]
 
 ### C2S throughput test
 
@@ -327,7 +327,7 @@ All messages exchanged between the Client and the Server during the C2S protocol
 
 As a first step the Server MUST bind the new port and send a TEST\_PREPARE message containing this port number to the Client using the NDTP-Control connection:
 
-[[NDTProtocol.images/18.%20TEST_PREPARE%20message%20containing%20this%20port%20number%20to%20the%20Client.png]]
+[[NDTProtocol.images/18. TEST_PREPARE message containing this port number to the Client.png]]
 
 The port number must be encoded as string.
 
@@ -346,13 +346,13 @@ THROUGHPUT_VALUE = 8 * TRANSMITTED_BYTES / 1000 / TEST_DURATION_SECONDS
 
 The Server's TEST\_MSG message looks as following:
 
-[[NDTProtocol.images/20.%20Client%20its%20calculated%20throughput%20value%20encoded%20as%20string%20%28float%20format%29%20in%20the%20TEST_MSG%20message.png]]
+[[NDTProtocol.images/20. Client its calculated throughput value encoded as string %28float format%29 in the TEST_MSG message.png]]
 
 At the end the Server MUST close the C2S test session by sending an empty TEST\_FINALIZE message using the NDTP-Control connection.
 
 A C2S throughput test session overview can be seen on the following sequence diagram:
 
-[[NDTProtocol.images/21.%20A%20C2S%20throughput%20test%20session%20overview%20can%20be%20seen%20on%20the%20following%20sequence%20diagram.png]]
+[[NDTProtocol.images/21. A C2S throughput test session overview can be seen on the following sequence diagram.png]]
 
 ### S2C throughput test
 
@@ -366,7 +366,7 @@ All messages exchanged between the Client and the Server during the S2C protocol
 
 As a first step the Server MUST bind the new port. Next, it MUST send a TEST\_PREPARE message containing this port number to the Client using the NDTP-Control connection:
 
-[[NDTProtocol.images/22.%20TEST_PREPARE%20message%20containing%20this%20port%20number%20to%20the%20Client.png]]
+[[NDTProtocol.images/22. TEST_PREPARE message containing this port number to the Client.png]]
 
 The port number must be encoded as string.
 
@@ -385,7 +385,7 @@ THROUGHPUT_VALUE = 8 * SENT_BYTES / 1000 / TEST_DURATION_SECONDS
 
 The Server's TEST\_MSG message looks as following:
 
-[[NDTProtocol.images/23.%20overall%20number%20of%20sent%20bytes%20%28encoded%20as%20string%20in%20float%20format%29%20in%20the%20TEST_MSG%20message.png]]
+[[NDTProtocol.images/23. overall number of sent bytes %28encoded as string in float format%29 in the TEST_MSG message.png]]
 
 where results are encoded using JSON map with following entries:
 
@@ -402,7 +402,7 @@ THROUGHPUT_VALUE = 8 * TRANSMITTED_BYTES / 1000 / TEST_DURATION_SECONDS
 
 The Client's TEST\_MSG message looks as following:
 
-[[NDTProtocol.images/24.%20MUST%20send%20to%20the%20Server%20its%20calculated%20throughput%20value%20encoded%20as%20string%20%28float%20format%29%20in%20the%20TEST_MSG%20message.png]]
+[[NDTProtocol.images/24. MUST send to the Server its calculated throughput value encoded as string %28float format%29 in the TEST_MSG message.png]]
 
 Following the throughput value, the Server SHOULD send its [web100 data variables](NDTProtocol#Appendix_A._web100_variables) gathered during S2C throughput test to the Client using the NDTP-Control connection.
 
@@ -438,7 +438,7 @@ At the end the Server MUST close the S2C test session by sending an empty TEST\_
 
 A S2C throughput test session overview can be seen on the following sequence diagram:
 
-[[NDTProtocol.images/25.%20A%20S2C%20throughput%20test%20session%20overview%20can%20be%20seen%20on%20the%20following%20sequence%20diagram.png]]
+[[NDTProtocol.images/25. A S2C throughput test session overview can be seen on the following sequence diagram.png]]
 
 ### META test
 
@@ -452,11 +452,11 @@ The Server MUST start this test by sending an empty TEST\_PREPARE message follow
 
 Next, the Client SHOULD send as many name/value meta data pairs encoded as a US-ASCII string in individual and separate TEST\_MSG messages, each using the following format:
 
-[[NDTProtocol.images/26.%20Next,%20the%20Client%20SHOULD%20send%20meta%20data%20encoded%20as%20strings%20in%20the%20TEST_MSG%20messages.png]]
+[[NDTProtocol.images/26. Next, the Client SHOULD send meta data encoded as strings in the TEST_MSG messages.png]]
 
 For example:
 
-[[NDTProtocol.images/27.%20For%20example.png]]
+[[NDTProtocol.images/27. For example.png]]
 
 Both parts (keys and values) of the meta data MUST be strings with the following constraints:
   * Keys MUST be shorter than 64 characters
@@ -477,7 +477,7 @@ At the end the Server MUST close the META test session by sending an empty TEST\
 
 A META test session overview can be seen on the following sequence diagram:
 
-[[NDTProtocol.images/28.%20A%20META%20test%20session%20overview%20can%20be%20seen%20on%20the%20following%20sequence%20diagram.png]]
+[[NDTProtocol.images/28. A META test session overview can be seen on the following sequence diagram.png]]
 
 # Appendix A. web100 variables
 
