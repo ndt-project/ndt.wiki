@@ -18,11 +18,7 @@ There are several NDT mailing lists:
 
 ## Documentation
 
-  * [Description of the NDT Protocol](NDTProtocol.md)
-  * [Description of the NDT test methodology](NDTTestMethodology.md)
-  * [Description of the data collected by NDT](NDTDataFormat.md)
-  * [NDT Common Warnings and Errors](WarningsAndMessages.md)
-
-## Last Updated
-
-$Id$
+  * [Description of the NDT Protocol](NDTProtocol)
+  * [Description of the NDT test methodology](NDTTestMethodology)
+  * [Description of the data collected by NDT](NDTDataFormat)
+  * [NDT Common Warnings and Errors](WarningsAndMessages)
