@@ -35,7 +35,7 @@ NDT operates on any client with a Java-enabled Web browser; further:
 
 The middlebox test is a short throughput test from the server to the client with a limited Congestion Window ([congestion window](http://en.wikipedia.org/wiki/Congestion_window) - one of the factors that determines the number of bytes that can be outstanding at any time) to check for a duplex mismatch condition. Moreover, this test uses a pre-defined Maximum Segment Size (MSS) to check if any intermediate node is modifying the connection settings.
 
-A detailed description of all of the Middlebox protocol messages can be found in the [NDT Protocol document](NDTProtocol#Middlebox_test.md).
+A detailed description of all of the Middlebox protocol messages can be found in the [NDT Protocol document](NDTProtocol#Middlebox_test).
 
 The general test workflow is as follows:
 
@@ -72,7 +72,7 @@ The middlebox test's use of sequence numbers assumes that TCP Reno is being used
 
 The simple firewall test tries to find out any firewalls between the NDT client and the NDT server that will prevent connections to an ephemeral port numbers. The test is performed in both directions (i.e. the NDT client is trying to connect to the NDT server and the NDT server is trying to connect to the NDT client).
 
-A detailed description of all of the SFW protocol messages can be found in the [NDT Protocol document](NDTProtocol#Simple_firewall_test.md).
+A detailed description of all of the SFW protocol messages can be found in the [NDT Protocol document](NDTProtocol#Simple_firewall_test).
 
 The general test workflow is as follows:
 
@@ -99,7 +99,7 @@ The client does not send its results to the server which means the server is not
 
 The Client-To-Server throughput test measures the throughput from the client to the server by performing a 10 seconds memory-to-memory data transfer.
 
-A detailed description of all of the Client-To-Server protocol messages can be found in the [NDT Protocol document](NDTProtocol#C2S_throughput_test.md).
+A detailed description of all of the Client-To-Server protocol messages can be found in the [NDT Protocol document](NDTProtocol#C2S_throughput_test).
 
 The general test workflow is as follows:
 
@@ -107,9 +107,9 @@ The general test workflow is as follows:
   1. The server sends this port number to the client
   1. The client connects to the port the server opened
   1. The server starts one or more of the following routines:
-    * libpcap routine to perform packet trace used by the [Bottleneck Link Detection](NDTTestMethodology#Bottleneck_Link_Detection.md) algorithm.
-    * [tcpdump trace](NDTDataFormat#tcpdump_trace.md) to save to a standard tcpdump file all packets sent during the Client-To-Server throughput test on the newly created connection. The packets for the tcpdump trace are saved by the same libpcap routine as used for the [Bottleneck Link Detection](NDTTestMethodology#Bottleneck_Link_Detection.md) algorithm. This tcpdump trace dump is only started when the `-t, --tcpdump` options are set by the NDT administrator.
-    * [web100 snaplog trace](NDTDataFormat#web100_snaplog_trace.md) to dump web100 kernel MIB variables' values written in a fixed time interval (default is 5 msec) during the Client-To-Server throughput test for the newly created connection. This snaplog trace dump is only started when the `--snaplog` option is set by the NDT administrator.
+    * libpcap routine to perform packet trace used by the [Bottleneck Link Detection](NDTTestMethodology#Bottleneck_Link_Detection) algorithm.
+    * [tcpdump trace](NDTDataFormat#tcpdump_trace) to save to a standard tcpdump file all packets sent during the Client-To-Server throughput test on the newly created connection. The packets for the tcpdump trace are saved by the same libpcap routine as used for the [Bottleneck Link Detection](NDTTestMethodology#Bottleneck_Link_Detection) algorithm. This tcpdump trace dump is only started when the `-t, --tcpdump` options are set by the NDT administrator.
+    * [web100 snaplog trace](NDTDataFormat#web100_snaplog_trace) to dump web100 kernel MIB variables' values written in a fixed time interval (default is 5 msec) during the Client-To-Server throughput test for the newly created connection. This snaplog trace dump is only started when the `--snaplog` option is set by the NDT administrator.
   1. The client performs a 10 second throughput test over the newly created connection
   1. The server calculates its throughput, in Kbps, according to the following formula:
 ```
@@ -125,7 +125,7 @@ A 10 second test may not be enough time for TCP to reach a steady-state on a hig
 
 The Server-To-Client throughput test measures the throughput from the server to the client by performing a 10 seconds memory-to-memory data transfer.
 
-A detailed description of all of the Server-To-Client protocol messages can be found in the [NDT Protocol document](NDTProtocol#S2C_throughput_test.md).
+A detailed description of all of the Server-To-Client protocol messages can be found in the [NDT Protocol document](NDTProtocol#S2C_throughput_test).
 
 The general test workflow is as follows:
 
@@ -133,9 +133,9 @@ The general test workflow is as follows:
   1. The server sends this port number to the client
   1. The client connects to the port the server opened
   1. The server starts one or more of the following routines:
-    * libpcap routine to perform packet trace used by the [Bottleneck Link Detection](NDTTestMethodology#Bottleneck_Link_Detection.md) algorithm.
-    * [tcpdump trace](NDTDataFormat#tcpdump_trace.md) to save to a standard tcpdump file all packets sent during the Server-To-Client throughput test on the newly created connection. The packets for the tcpdump trace are saved by the same libpcap routine as used for the [Bottleneck Link Detection](NDTTestMethodology#Bottleneck_Link_Detection.md) algorithm. This tcpdump trace dump is only started when the `-t, --tcpdump` options are set by the NDT administrator.
-    * [web100 snaplog trace](NDTDataFormat#web100_snaplog_trace.md) to dump web100 kernel MIB variables' values written in a fixed time interval (default is 5 msec) during the Server-To-Client throughput test for the newly created connection. This snaplog trace dump is only started when the `--snaplog` option is set by the NDT administrator.
+    * libpcap routine to perform packet trace used by the [Bottleneck Link Detection](NDTTestMethodology#Bottleneck_Link_Detection) algorithm.
+    * [tcpdump trace](NDTDataFormat#tcpdump_trace) to save to a standard tcpdump file all packets sent during the Server-To-Client throughput test on the newly created connection. The packets for the tcpdump trace are saved by the same libpcap routine as used for the [Bottleneck Link Detection](NDTTestMethodology#Bottleneck_Link_Detection) algorithm. This tcpdump trace dump is only started when the `-t, --tcpdump` options are set by the NDT administrator.
+    * [web100 snaplog trace](NDTDataFormat#web100_snaplog_trace) to dump web100 kernel MIB variables' values written in a fixed time interval (default is 5 msec) during the Server-To-Client throughput test for the newly created connection. This snaplog trace dump is only started when the `--snaplog` option is set by the NDT administrator.
   1. The client performs a 10 second throughput test over the newly created connection
   1. The server takes a web100 snapshot
   1. The server calculates its throughput, in Kbps, according to the following formula:
@@ -151,13 +151,13 @@ A 10 second test may not be enough time for TCP to reach a steady-state on a hig
 
 ## Specific Detection Algorithms/Heuristics
 
-Most of the following detection algorithms and heuristics use data obtained during the [Server-To-Client throughput test](NDTTestMethodology#Server-To-Client_Throughput_Test.md). This means, that the NDT server is the sender and the client is the receiver during all these heuristics.
+Most of the following detection algorithms and heuristics use data obtained during the [Server-To-Client throughput test](NDTTestMethodology#Server-To-Client_Throughput_Test). This means, that the NDT server is the sender and the client is the receiver during all these heuristics.
 
-The [Bottleneck Link Detection](NDTTestMethodology#Bottleneck_Link_Detection.md) algorithm uses data collected during both the Client-To-Server and the Server-To-Client throughput tests.
+The [Bottleneck Link Detection](NDTTestMethodology#Bottleneck_Link_Detection) algorithm uses data collected during both the Client-To-Server and the Server-To-Client throughput tests.
 
-The [Firewall Detection](NDTTestMethodology#Firewall_Detection.md) heuristic uses data collected during the Simple Firewall Test.
+The [Firewall Detection](NDTTestMethodology#Firewall_Detection) heuristic uses data collected during the Simple Firewall Test.
 
-The [NAT Detection](NDTTestMethodology#NAT_Detection.md) and [MSS Modification Detection](NDTTestMethodology#MSS_Modification_Detection.md) heuristics use data collected during the Middlebox Test.
+The [NAT Detection](NDTTestMethodology#NAT_Detection) and [MSS Modification Detection](NDTTestMethodology#MSS_Modification_Detection) heuristics use data collected during the Middlebox Test.
 
 These detection algorithms and heuristics were developed based on an analytical model of the TCP connection, and were tuned during tests performed in real LAN, MAN and WAN environments.
 
@@ -211,12 +211,12 @@ The client link duplex mismatch detection uses the following heuristic.
 
 NDT implements the above heuristic by checking that the following conditions are all true:
 
-  * The ['Congestion Limited' state time share](NDTTestMethodology#'Congestion_Limited'_state_time_share.md) **is greater than 90%**
-  * The [Theoretical Maximum Throughput](NDTTestMethodology#Theoretical_Maximum_Throughput.md) **is greater than 2Mibps**
+  * The ['Congestion Limited' state time share](NDTTestMethodology#'Congestion_Limited'_state_time_share) **is greater than 90%**
+  * The [Theoretical Maximum Throughput](NDTTestMethodology#Theoretical_Maximum_Throughput) **is greater than 2Mibps**
   * The number of segments transmitted containing at least some retransmitted data **is greater than 2 per second**
   * The maximum slow start threshold, excluding the initial value, **is greater than 0**
   * The cumulative time of the expired retransmit timeouts RTO **is greater than 1% of the total test time**
-  * The link type detected by the [Link Type Detection Heuristics](NDTTestMethodology#Link_Type_Detection_Heuristics.md) is not a wireless link
+  * The link type detected by the [Link Type Detection Heuristics](NDTTestMethodology#Link_Type_Detection_Heuristics) is not a wireless link
   * The throughput measured during the Middlebox test (with a limited CWND) **is greater than** the throughput measured during the Server-To-Client test
   * The throughput measured during the Client-To-Server test **is greater than** the throughput measured during the Server-To-Client test
 
@@ -230,62 +230,62 @@ The internal network link duplex mismatch detect uses the following heuristic.
 NDT implements the above heuristic by checking that the following conditions are all true:
 
   * The throughput measured during the Server-To-Client test **is greater than 50 Mbps**
-  * The [Total Send Throughput](NDTTestMethodology#Total_Send_Throughput.md) **is less than 5 Mbps**
-  * The ['Receiver Limited' state time share](NDTTestMethodology#'Receiver_Limited'_state_time_share.md) **is greater than 90%**
-  * The [packet loss](NDTTestMethodology#Packet_loss.md) **is less than 1%**
+  * The [Total Send Throughput](NDTTestMethodology#Total_Send_Throughput) **is less than 5 Mbps**
+  * The ['Receiver Limited' state time share](NDTTestMethodology#'Receiver_Limited'_state_time_share) **is greater than 90%**
+  * The [packet loss](NDTTestMethodology#Packet_loss) **is less than 1%**
 
 #### Known Issues/limitations (Duplex Mismatch Detection)
 
 The client link duplex mismatch heuristic does not work with multiple simultaneous tests. In order to enable this heuristic, the multi-test mode must be disabled (so the `-m, --multiple` options cannot be set).
 
-<font color='red'>NDT does not appear to implement the heuristic correctly.</font> The condition "The link type detected by the [Link Type Detection Heuristics](NDTTestMethodology#Link_Type_Detection_Heuristics.md) is not a wireless link" is always fulfilled, because the Duplex Mismatch Detection heuristic is run before the Link Type Detection heuristic. Also, the condition "The Theoretical Maximum Throughput over this link is less than 2 Mbps" does not appear to be handled correctly since the [Theoretical Maximum Throughput](NDTTestMethodology#Theoretical_Maximum_Throughput.md) is calculated in Mibps not Mbps, and NDT checks if the [Theoretical Maximum Throughput](NDTTestMethodology#Theoretical_Maximum_Throughput.md) is greater than 2, not less than 2.
+<font color='red'>NDT does not appear to implement the heuristic correctly.</font> The condition "The link type detected by the [Link Type Detection Heuristics](NDTTestMethodology#Link_Type_Detection_Heuristics) is not a wireless link" is always fulfilled, because the Duplex Mismatch Detection heuristic is run before the Link Type Detection heuristic. Also, the condition "The Theoretical Maximum Throughput over this link is less than 2 Mbps" does not appear to be handled correctly since the [Theoretical Maximum Throughput](NDTTestMethodology#Theoretical_Maximum_Throughput) is calculated in Mibps not Mbps, and NDT checks if the [Theoretical Maximum Throughput](NDTTestMethodology#Theoretical_Maximum_Throughput) is greater than 2, not less than 2.
 
-The difference between the Server-To-Client throughput (> 50 Mbps) and the [Total Send Throughput](NDTTestMethodology#Total_Send_Throughput.md) (< 5 Mbps) is incredibly big, so it looks like a bug in the formula.
+The difference between the Server-To-Client throughput (> 50 Mbps) and the [Total Send Throughput](NDTTestMethodology#Total_Send_Throughput) (< 5 Mbps) is incredibly big, so it looks like a bug in the formula.
 
 ### Link Type Detection Heuristics
 
-The following link type detection heuristics are run only when there is no duplex mismatch condition detected and the [Total Send Throughput](NDTTestMethodology#Total_Send_Throughput.md) is the same or smaller than the [Theoretical Maximum Throughput](NDTTestMethodology#Theoretical_Maximum_Throughput.md) (which is an expected situation).
+The following link type detection heuristics are run only when there is no duplex mismatch condition detected and the [Total Send Throughput](NDTTestMethodology#Total_Send_Throughput) is the same or smaller than the [Theoretical Maximum Throughput](NDTTestMethodology#Theoretical_Maximum_Throughput) (which is an expected situation).
 
 #### DSL/Cable modem
 
-The link is treated as a DSL/Cable modem when the NDT Server isn't a bottleneck and the [Total Send Throughput](NDTTestMethodology#Total_Send_Throughput.md) is less than 2 Mbps and less than the [Theoretical Maximum Throughput](NDTTestMethodology#Theoretical_Maximum_Throughput.md).
+The link is treated as a DSL/Cable modem when the NDT Server isn't a bottleneck and the [Total Send Throughput](NDTTestMethodology#Total_Send_Throughput) is less than 2 Mbps and less than the [Theoretical Maximum Throughput](NDTTestMethodology#Theoretical_Maximum_Throughput).
 
 NDT implements the above heuristic by checking that the following conditions are all true:
 
   * The cumulative time spent in the 'Sender Limited' state **is less than 0.6 ms**
   * The number of transitions into the 'Sender Limited' state **is 0**
-  * The [Total Send Throughput](NDTTestMethodology#Total_Send_Throughput.md) **is less than 2 Mbps**
-  * The [Total Send Throughput](NDTTestMethodology#Total_Send_Throughput.md) **is less than** [Theoretical Maximum Throughput](NDTTestMethodology#Theoretical_Maximum_Throughput.md)
+  * The [Total Send Throughput](NDTTestMethodology#Total_Send_Throughput) **is less than 2 Mbps**
+  * The [Total Send Throughput](NDTTestMethodology#Total_Send_Throughput) **is less than** [Theoretical Maximum Throughput](NDTTestMethodology#Theoretical_Maximum_Throughput)
 
 ##### Known Issues (DSL/Cable modem detection heuristic)
 
-<font color='red'>The <a href='NDTTestMethodology#DSL/Cable_modem.md'>DSL/Cable modem</a> heuristic appears to be broken now because the DSL/Cable modems commonly go above 2Mbps nowadays.</font>
+<font color='red'>The <a href='NDTTestMethodology#DSL/Cable_modem'>DSL/Cable modem</a> heuristic appears to be broken now because the DSL/Cable modems commonly go above 2Mbps nowadays.</font>
 
 #### IEEE 802.11 (WiFi)
 
-The link is treated as a wireless one when the [DSL/Cable modem](NDTTestMethodology#DSL/Cable_modem.md) is not detected, the NDT Client is a bottleneck and the [Total Send Throughput](NDTTestMethodology#Total_Send_Throughput.md) is less than 5 Mbps but the [Theoretical Maximum Throughput](NDTTestMethodology#Theoretical_Maximum_Throughput.md) is greater than 50 Mibps.
+The link is treated as a wireless one when the [DSL/Cable modem](NDTTestMethodology#DSL/Cable_modem) is not detected, the NDT Client is a bottleneck and the [Total Send Throughput](NDTTestMethodology#Total_Send_Throughput) is less than 5 Mbps but the [Theoretical Maximum Throughput](NDTTestMethodology#Theoretical_Maximum_Throughput) is greater than 50 Mibps.
 
 NDT implements the above heuristic by checking that the following conditions are all true:
 
   * The heuristic for DSL/Cable modem link **gives negative results**
   * The cumulative time spent in the 'Sender Limited' state **is 0 ms**
-  * The [Total Send Throughput](NDTTestMethodology#Total_Send_Throughput.md) **is less than 5 Mbps**
-  * The [Theoretical Maximum Throughput](NDTTestMethodology#Theoretical_Maximum_Throughput.md) **is greater than 50 Mibps**
+  * The [Total Send Throughput](NDTTestMethodology#Total_Send_Throughput) **is less than 5 Mbps**
+  * The [Theoretical Maximum Throughput](NDTTestMethodology#Theoretical_Maximum_Throughput) **is greater than 50 Mibps**
   * The number of transitions into the 'Receiver Limited' state **is the same** as the number of transitions into the 'Congestion Limited' state
-  * The ['Receiver Limited' state time share](NDTTestMethodology#'Receiver_Limited'_state_time_share.md) **is greater than 90%**
+  * The ['Receiver Limited' state time share](NDTTestMethodology#'Receiver_Limited'_state_time_share) **is greater than 90%**
 
 #### Ethernet link (Fast Ethernet)
 
-The link is treated as an Ethernet link (Fast Ethernet) when the WiFi and DSL/Cable modem are not detected, the [Total Send Throughput](NDTTestMethodology#Total_Send_Throughput.md) is between 3 and 9.5 Mbps and the connection is very stable.
+The link is treated as an Ethernet link (Fast Ethernet) when the WiFi and DSL/Cable modem are not detected, the [Total Send Throughput](NDTTestMethodology#Total_Send_Throughput) is between 3 and 9.5 Mbps and the connection is very stable.
 
 NDT implements the above heuristic by checking that the following conditions are all true:
 
   * The heuristics for WiFi and DSL/Cable modem links **give negative results**
-  * The [Total Send Throughput](NDTTestMethodology#Total_Send_Throughput.md) **is less than 9.5 Mbps**
-  * The [Total Send Throughput](NDTTestMethodology#Total_Send_Throughput.md) **is greater than 3 Mbps**
+  * The [Total Send Throughput](NDTTestMethodology#Total_Send_Throughput) **is less than 9.5 Mbps**
+  * The [Total Send Throughput](NDTTestMethodology#Total_Send_Throughput) **is greater than 3 Mbps**
   * The Server-To-Client throughput test measured **is less than 9.5 Mbps**
-  * The [packet loss](NDTTestMethodology#Packet_loss.md) **is less than 1%**
-  * The [out of order packets proportion](NDTTestMethodology#Packets_arriving_out_of_order.md) **is less than 35%**
+  * The [packet loss](NDTTestMethodology#Packet_loss) **is less than 1%**
+  * The [out of order packets proportion](NDTTestMethodology#Packets_arriving_out_of_order) **is less than 35%**
 
 ### Faulty Hardware Link Detection
 NDT uses the following heuristic to determine whether or not faulty hardware, like a bad cable, is impacting performance. This heuristic was determined by looking at the web100 variables and determining which variables best indicated faulty hardware.
@@ -297,14 +297,14 @@ NDT uses the following heuristic to determine whether or not faulty hardware, li
 
 NDT implements the above heuristic by checking that the following conditions are all true:
 
-  * The [packet loss](NDTTestMethodology#Packet_loss.md) multiplied by 100 and divided by the [total test time](NDTTestMethodology#Total_test_time.md) in seconds **is greater than 15**
-  * The ['Congestion Limited' state time share](NDTTestMethodology#'Congestion_Limited'_state_time_share.md) divided by the [total test time](NDTTestMethodology#Total_test_time.md) in seconds **is greater than 0.6**
-  * The [packet loss](NDTTestMethodology#Packet_loss.md) **is less than 1%**
+  * The [packet loss](NDTTestMethodology#Packet_loss) multiplied by 100 and divided by the [total test time](NDTTestMethodology#Total_test_time) in seconds **is greater than 15**
+  * The ['Congestion Limited' state time share](NDTTestMethodology#'Congestion_Limited'_state_time_share) divided by the [total test time](NDTTestMethodology#Total_test_time) in seconds **is greater than 0.6**
+  * The [packet loss](NDTTestMethodology#Packet_loss) **is less than 1%**
   * The maximum slow start threshold, excluding the initial value, **is greater than 0**
 
 #### Known Issues (Faulty Hardware Link Detection)
 
-<font color='red'>NDT does not appear to implement the heuristic correctly.</font> Instead of taking the total number of lost packets, and dividing by the test duration to calculate the packet per second loss rate, the loss rate is multiplied times 100. Since the "The [packet loss](NDTTestMethodology#Packet_loss.md)" is less than 1%, then the packet loss multiplied by 100 and divided by the total test time in seconds is less than 1. Moreover, the ['Congestion Limited' state time share](NDTTestMethodology#'Congestion_Limited'_state_time_share.md) should **not** be divided by the [total test time](NDTTestMethodology#Total_test_time.md) in seconds (it should be directly compared to 0.6).
+<font color='red'>NDT does not appear to implement the heuristic correctly.</font> Instead of taking the total number of lost packets, and dividing by the test duration to calculate the packet per second loss rate, the loss rate is multiplied times 100. Since the "The [packet loss](NDTTestMethodology#Packet_loss)" is less than 1%, then the packet loss multiplied by 100 and divided by the total test time in seconds is less than 1. Moreover, the ['Congestion Limited' state time share](NDTTestMethodology#'Congestion_Limited'_state_time_share) should **not** be divided by the [total test time](NDTTestMethodology#Total_test_time) in seconds (it should be directly compared to 0.6).
 
 ### Full/Half Link Duplex Setting
 
@@ -314,7 +314,7 @@ NDT looks for a connection that toggles rapidly between the sender buffer limite
 
 NDT implements the above heuristic by checking that the following conditions are all true:
 
-  * The ['Receiver Limited' state time share](NDTTestMethodology#'Receiver_Limited'_state_time_share.md) **is greater than 95%**
+  * The ['Receiver Limited' state time share](NDTTestMethodology#'Receiver_Limited'_state_time_share) **is greater than 95%**
   * The number of transitions into the 'Receiver Limited' state **is greater than 30 per second**
   * The number of transitions into the 'Sender Limited' state **is greater than 30 per second**
 
@@ -324,7 +324,7 @@ A normal congestion is detected when the connection is congestion limited a non-
 
 NDT implements the above heuristic by checking that the following conditions are all true:
 
-  * The ['Congestion Limited' state time share](NDTTestMethodology#'Congestion_Limited'_state_time_share.md) **is greater than 2%**
+  * The ['Congestion Limited' state time share](NDTTestMethodology#'Congestion_Limited'_state_time_share) **is greater than 2%**
   * The duplex mismatch condition heuristic **gives negative results**
   * The maximum window advertisement received **is greater than** the maximum congestion window used during Slow Start
 
@@ -381,9 +381,9 @@ DataBytesOut / TotalTestTime * 8
 
 where:
   * **DataBytesOut** - The number of octets of data contained in transmitted segments, including retransmitted data.
-  * **TotalTestTime** - [Total test time](NDTTestMethodology#Total_test_time.md)
+  * **TotalTestTime** - [Total test time](NDTTestMethodology#Total_test_time)
 
-The Total Send Throughput is kept in Mbps (because [Total test time](NDTTestMethodology#Total_test_time.md) is kept in microseconds).
+The Total Send Throughput is kept in Mbps (because [Total test time](NDTTestMethodology#Total_test_time) is kept in microseconds).
 
 ### Packet loss
 
@@ -444,8 +444,8 @@ The Theoretical Maximum Throughput is computed using the following formula:
 
 where:
   * **CurrentMSS** - The current maximum segment size (MSS), in octets
-  * **AvgRTTSec** - [Average round trip time (Latency/Jitter)](NDTTestMethodology#Average_round_trip_time_(Latency/Jitter).md) in seconds
-  * **PktsLoss** - [Packet loss](NDTTestMethodology#Packet_loss.md)
+  * **AvgRTTSec** - [Average round trip time (Latency/Jitter)](NDTTestMethodology#Average_round_trip_time_(Latency/Jitter)) in seconds
+  * **PktsLoss** - [Packet loss](NDTTestMethodology#Packet_loss)
 
 The Theoretical Maximum Throughput is kept in Mibps.
 
@@ -473,7 +473,7 @@ SndLimTimeCwnd/TotalTestTime
 
 where:
   * **SndLimTimeCwnd** - The cumulative time spent in the 'Congestion Limited' state
-  * **TotalTestTime** - [Total test time](NDTTestMethodology#Total_test_time.md)
+  * **TotalTestTime** - [Total test time](NDTTestMethodology#Total_test_time)
 
 ### 'Receiver Limited' state time share
 
@@ -487,7 +487,7 @@ SndLimTimeRwin/TotalTestTime
 
 where:
   * **SndLimTimeRwin** - The cumulative time spent in the 'Receiver Limited' state
-  * **TotalTestTime** - [Total test time](NDTTestMethodology#Total_test_time.md)
+  * **TotalTestTime** - [Total test time](NDTTestMethodology#Total_test_time)
 
 ### 'Sender Limited' state time share
 
@@ -501,16 +501,16 @@ SndLimTimeSender/TotalTestTime
 
 where:
   * **SndLimTimeSender** - The cumulative time spent in the 'Sender Limited' state
-  * **TotalTestTime** - [Total test time](NDTTestMethodology#Total_test_time.md)
+  * **TotalTestTime** - [Total test time](NDTTestMethodology#Total_test_time)
 
 ## Known Issues/Limitations
 
 Two overall known limitations are that NDT requires that the TCP congestion algorithms be Reno, and that it requires packet coalescing to be disabled. If these are not the case, some of NDT's heuristics may not be accurate. These limitations, however, will negatively impact the throughput tests. NDT's results are, thus, conservative, showing the worst performance a client might see.
 
 Some specific issues/limitations have been found in the NDT regarding the following areas:
-  * [Middlebox Test](NDTTestMethodology#Known_Issues_(Middlebox_Test).md)
-  * [Bottleneck Link Detection](NDTTestMethodology#Known_Limitations_(Bottleneck_Link_Detection).md)
-  * [Duples Mismatch Detection](NDTTestMethodology#Known_Issues/limitations_(Duplex_Mismatch_Detection).md)
-  * [DSL/Cable modem detection heuristic](NDTTestMethodology#Known_Issues_(DSL/Cable_modem_detection_heuristic).md)
-  * [Faulty Hardware Link Detection](NDTTestMethodology#Known_Issues_(Faulty_Hardware_Link_Detection).md)
-  * [Theoretical maximum throughput](NDTTestMethodology#Known_Issues_(Theoretical_Maximum_Throughput).md)
+  * [Middlebox Test](NDTTestMethodology#Known_Issues_(Middlebox_Test))
+  * [Bottleneck Link Detection](NDTTestMethodology#Known_Limitations_(Bottleneck_Link_Detection))
+  * [Duples Mismatch Detection](NDTTestMethodology#Known_Issues/limitations_(Duplex_Mismatch_Detection))
+  * [DSL/Cable modem detection heuristic](NDTTestMethodology#Known_Issues_(DSL/Cable_modem_detection_heuristic))
+  * [Faulty Hardware Link Detection](NDTTestMethodology#Known_Issues_(Faulty_Hardware_Link_Detection))
+  * [Theoretical maximum throughput](NDTTestMethodology#Known_Issues_(Theoretical_Maximum_Throughput))

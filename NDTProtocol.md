@@ -108,7 +108,7 @@ First, the Client opens a TCP connection to the Server on a well-known port 3001
 
 [[NDTProtocol.images/EXTENDED_LOGIN_MESSAGE.png]]
 
-Where TESTS is a bitwise OR of the tests' ids that should be run in a requested test-suite and subsequent bytes are client version number in US-ASCII. The Tests' ids are defined in the [NDTP-Tests](NDTProtocol#NDTP-Tests.md) section.
+Where TESTS is a bitwise OR of the tests' ids that should be run in a requested test-suite and subsequent bytes are client version number in US-ASCII. The Tests' ids are defined in the [NDTP-Tests](NDTProtocol#NDTP-Tests) section.
 
 All Clients MUST always request the TEST\_STATUS (16 (1L << 4)) test in order to notify the Server that they support the MSG\_WAITING messages introduced in the NDT v3.5.5.
 
@@ -168,7 +168,7 @@ The next step is to run the negotiated test suite. The tests MUST be performed i
 
 #### Results retrieval
 
-After the last accomplished NDTP-Tests test (the particular NDTP-Tests sub-protocols are described in the [NDTP-Tests](NDTProtocol#NDTP-Tests.md) section) the Server MUST send all gathered results to the Client. These results MUST be sent in a set of MSG\_RESULTS messages:
+After the last accomplished NDTP-Tests test (the particular NDTP-Tests sub-protocols are described in the [NDTP-Tests](NDTProtocol#NDTP-Tests) section) the Server MUST send all gathered results to the Client. These results MUST be sent in a set of MSG\_RESULTS messages:
 
 [[NDTProtocol.images/9.%20These%20results%20MUST%20be%20sent%20in%20a%20set%20of%20MSG_RESULTS%20messages.png]]
 
@@ -238,7 +238,7 @@ When the test is over, the Server MUST send its results encoded as strings in a 
 | CountRTT | The number of round trip time samples             |
 | MaxRwinRcvd | The maximum window advertisement received, in octets. |
 
-The above variables can be obtained by using a [web100](http://www.web100.org/) project. All available web100 data variables are described in [Appendix A](NDTProtocol#Appendix_A._web100_variables.md).
+The above variables can be obtained by using a [web100](http://www.web100.org/) project. All available web100 data variables are described in [Appendix A](NDTProtocol#Appendix_A._web100_variables).
 
 The whole TEST\_MSG message sent to the Client looks as following:
 
@@ -358,7 +358,7 @@ A C2S throughput test session overview can be seen on the following sequence dia
 
 The S2C throughput test tests the achievable network bandwidth from the Server to the Client by performing a 10 seconds memory-to-memory data transfer.
 
-The NDT Server uses a [web100](http://www.web100.org/) project to perform a detailed connection measurements. This means that the Server is also collecting the web100 data variables, that MUST be send to the Client at the end of the whole test session. All available web100 data variables are described in [Appendix A](NDTProtocol#Appendix_A._web100_variables.md).
+The NDT Server uses a [web100](http://www.web100.org/) project to perform a detailed connection measurements. This means that the Server is also collecting the web100 data variables, that MUST be send to the Client at the end of the whole test session. All available web100 data variables are described in [Appendix A](NDTProtocol#Appendix_A._web100_variables).
 
 #### S2C protocol
 
@@ -404,7 +404,7 @@ The Client's TEST\_MSG message looks as following:
 
 [[NDTProtocol.images/24.%20MUST%20send%20to%20the%20Server%20its%20calculated%20throughput%20value%20encoded%20as%20string%20%28float%20format%29%20in%20the%20TEST_MSG%20message.png]]
 
-Following the throughput value, the Server SHOULD send its [web100 data variables](NDTProtocol#Appendix_A._web100_variables.md) gathered during S2C throughput test to the Client using the NDTP-Control connection.
+Following the throughput value, the Server SHOULD send its [web100 data variables](NDTProtocol#Appendix_A._web100_variables) gathered during S2C throughput test to the Client using the NDTP-Control connection.
 
 Each name/value pair MUST be encoded as a US-ASCII string in individual and separate TEST\_MSG messages, each using the following format:
 
@@ -412,7 +412,7 @@ Each name/value pair MUST be encoded as a US-ASCII string in individual and sepa
 
 where '\n' is a single new line character.
 
-All available web100 data variables are described in [Appendix A](NDTProtocol#Appendix_A._web100_variables.md). The Server MUST send at least the following variables:
+All available web100 data variables are described in [Appendix A](NDTProtocol#Appendix_A._web100_variables). The Server MUST send at least the following variables:
   1. AckPktsIn
   1. CountRTT
   1. CongestionSignals
