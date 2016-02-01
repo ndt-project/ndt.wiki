@@ -131,9 +131,9 @@ Next, the NDT Server MUST send a one or more SRV\_QUEUE messages to inform the C
 | SRV_QUEUE_SERVER_BUSY     | "9988"               | If this is a first message from the Server, then it means that the Server is busy. In other cases it means the Server Fault. the Client MUST drop the connection after receiving this message. |
 | SRV_QUEUE_HEARTBEAT       | "9990"               | This is a check from the Server to verify if the queued Client is alive. Available from v3.5.5. The Client MUST respond to this message by sending an empty 'MSG\_WAITING' message. The Server will only send these messages to the queued Clients that requested TEST\_STATUS test. |
 | SRV_QUEUE_SERVER_BUSY_60s | "9999"               | The Server is busy and the Client is requested to wait 60 seconds for the Server to get out of busy state. |
-| "N"                       | Where N is any other value. It means the estimated number of minutes that the Client will wait for its test to begin. |
+| wait time                 | "N"                  | Where N is any other value not defined above. It means the estimated number of minutes that the Client will wait for its test to begin. |
 
-When the NDT Server decides that the Client can start its test session, it sends the SRV\_QUEUE message with value **'0'**:
+When the NDT Server decides that the Client can start its test session, it sends the SRV\_QUEUE message with value **"0"**:
 
 [[NDTProtocol.images/ndt_06.png]]
 
